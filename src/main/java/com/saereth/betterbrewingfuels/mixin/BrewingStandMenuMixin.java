@@ -18,13 +18,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class BrewingStandMenuMixin {
 
     private static final TagKey<Item> BREWING_FUEL_TAG =
-            TagKey.create(Registries.ITEM, new ResourceLocation("minecraft", "brewing_stand_fuel"));
+            TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("minecraft", "brewing_stand_fuel"));
 
     /**
      * Allow tagged items to be recognized as valid brewing fuel in the menu/UI.
-     * m_39112_ = mayPlaceItem (static fuel validation in FuelSlot)
      */
-    @Inject(method = "m_39112_", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "mayPlaceItem", at = @At("HEAD"), cancellable = true)
     private static void betterbrewingfuels$mayPlaceItem(ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
         if (stack.is(BREWING_FUEL_TAG)) {
             cir.setReturnValue(true);
