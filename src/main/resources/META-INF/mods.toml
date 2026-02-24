@@ -1,0 +1,26 @@
+modLoader = "javafml"
+loaderVersion = "[47,)"
+license = "MIT"
+
+[[mods]]
+modId = "betterbrewingfuels"
+version = "${file.jarVersion}"
+displayName = "Better Brewing Fuels"
+description = '''Allows any item tagged with minecraft:brewing_stand_fuel to work as brewing stand fuel in the brewing stand.'''
+
+[[mixins]]
+config = "betterbrewingfuels.mixins.json"
+
+[[dependencies.betterbrewingfuels]]
+modId = "forge"
+mandatory = true
+versionRange = "[47,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.betterbrewingfuels]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.20.1,1.21)"
+ordering = "NONE"
+side = "BOTH"
